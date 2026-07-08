@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Koay Wen Zheng (Jayven) — Finance | Client Growth | Product Strategy</title>
+<meta name="description" content="Finance undergraduate with experience across brokerage business development, consumer banking product management, and hedge fund equity research." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: '#0B0E14',
+          ink2: '#11141C',
+          paper: '#EFEBE2',
+          paperdim: '#B9B4A6',
+          brass: '#C2993F',
+          brassdim: '#8A7245',
+          ledger: '#4C7A6B',
+          alertred: '#A6564A',
+          slate: '#7C8595',
+        },
+        fontFamily: {
+          display: ['Fraunces', 'serif'],
+          body: ['Inter', 'sans-serif'],
+          mono: ['IBM Plex Mono', 'monospace'],
+        },
+      }
+    }
+  }
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { background-color: #0B0E14; }
+
+  ::selection { background: #C2993F; color: #0B0E14; }
+
+  /* Hairline ledger rule */
+  .rule { background: linear-gradient(90deg, rgba(194,153,63,0) 0%, rgba(194,153,63,0.6) 50%, rgba(194,153,63,0) 100%); height: 1px; }
+
+  /* Ticker */
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: ticker-scroll 42s linear infinite;
+  }
+  @keyframes ticker-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .ticker-item { white-space: nowrap; }
+
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+  /* Timeline line */
+  .timeline-line {
+    background: linear-gradient(180deg, rgba(194,153,63,0.05) 0%, rgba(194,153,63,0.55) 12%, rgba(194,153,63,0.55) 88%, rgba(194,153,63,0.05) 100%);
+  }
+  .timeline-dot { transition: background-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease; }
+  .timeline-entry.in-view .timeline-dot {
+    background-color: #C2993F;
+    box-shadow: 0 0 0 6px rgba(194,153,63,0.14);
+    transform: scale(1.05);
+  }
+
+  /* Skill pill */
+  .pill {
+    border: 1px solid rgba(194,153,63,0.35);
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  }
+  .pill:hover {
+    background-color: rgba(194,153,63,0.12);
+    border-color: rgba(194,153,63,0.7);
+  }
+
+  /* Card hover lift */
+  .lift { transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; }
+  .lift:hover { transform: translateY(-4px); border-color: rgba(194,153,63,0.55); box-shadow: 0 18px 40px -18px rgba(0,0,0,0.6); }
+
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: ''; position: absolute; left: 0; bottom: -4px; height: 1px; width: 0%;
+    background: #C2993F; transition: width 0.3s ease;
+  }
+  .nav-link:hover::after { width: 100%; }
+
+  input:focus, textarea:focus { outline: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-track { animation: none; }
+    .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  }
+
+  /* visible keyboard focus */
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 2px solid #C2993F; outline-offset: 3px;
+  }
+</style>
+</head>
+
+<body class="bg-ink text-paper font-body antialiased">
+
+<!-- ================= NAV ================= -->
+<header class="fixed top-0 inset-x-0 z-50 border-b border-white/5 bg-ink/85 backdrop-blur-md">
+  <div class="max-w-6xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
+    <a href="#top" class="font-display text-lg tracking-wide text-paper">Koay Wen Zheng <span class="text-brass">路 Jayven</span></a>
+    <nav class="hidden md:flex items-center gap-8 font-mono text-[13px] uppercase tracking-wider text-paperdim">
+      <a href="#experience" class="nav-link hover:text-paper">Experience</a>
+      <a href="#leadership" class="nav-link hover:text-paper">Leadership</a>
+      <a href="#skills" class="nav-link hover:text-paper">Skills</a>
+      <a href="#achievements" class="nav-link hover:text-paper">Achievements</a>
+      <a href="#contact" class="nav-link hover:text-paper">Contact</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="#contact" class="hidden sm:inline-block font-mono text-[13px] uppercase tracking-wider border border-brass/50 text-brass px-4 py-2 rounded-sm hover:bg-brass/10 transition-colors">Contact Me</a>
+      <button id="menuBtn" class="md:hidden text-paper p-2" aria-label="Open menu" aria-expanded="false">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+  </div>
+  <!-- mobile menu -->
+  <div id="mobileMenu" class="md:hidden hidden border-t border-white/5 bg-ink px-6 py-4 space-y-3 font-mono text-sm uppercase tracking-wider text-paperdim">
+    <a href="#experience" class="block hover:text-paper">Experience</a>
+    <a href="#leadership" class="block hover:text-paper">Leadership</a>
+    <a href="#skills" class="block hover:text-paper">Skills</a>
+    <a href="#achievements" class="block hover:text-paper">Achievements</a>
+    <a href="#contact" class="block hover:text-paper">Contact</a>
+  </div>
+</header>
+
+<div id="top"></div>
+
+<!-- ================= HERO ================= -->
+<section class="relative pt-40 pb-16 px-6 md:px-10 overflow-hidden">
+  <div class="max-w-6xl mx-auto">
+    <p class="font-mono text-[13px] uppercase tracking-[0.25em] text-brass mb-6 reveal">Finance &amp; Commercial Strategy — Monash University</p>
+    <h1 class="font-display text-4xl sm:text-5xl md:text-6xl leading-[1.08] max-w-3xl reveal">
+      From the research desk to the client conversation<span class="text-brass">.</span>
+    </h1>
+    <p class="mt-6 max-w-2xl text-paperdim text-base md:text-lg leading-relaxed reveal">
+      I'm Jayven — a finance undergraduate who has sat on three different sides of the market: researching US equities for a Singapore hedge fund, shepherding a regulated banking product through 16 departments at CIMB, and converting retail investors into funded clients at Moomoo Australia. I move between analysis and execution comfortably, and I like closing the loop between the two.
+    </p>
+    <div class="mt-9 flex flex-wrap items-center gap-4 reveal">
+      <a href="Koay_Wen_Zheng_CV.pdf" download class="inline-flex items-center gap-2 bg-brass text-ink font-mono text-[13px] uppercase tracking-wider px-6 py-3 rounded-sm hover:bg-[#d6ab52] transition-colors">
+        <i data-lucide="file-down" class="w-4 h-4"></i> View Resume
+      </a>
+      <a href="#contact" class="inline-flex items-center gap-2 border border-paper/25 text-paper font-mono text-[13px] uppercase tracking-wider px-6 py-3 rounded-sm hover:border-brass/60 hover:text-brass transition-colors">
+        <i data-lucide="mail" class="w-4 h-4"></i> Contact Me
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TICKER ================= -->
+<section class="border-y border-brass/20 bg-ink2 py-3 overflow-hidden" aria-label="Career highlights ticker">
+  <div class="ticker-track font-mono text-[13px] tracking-wide">
+    <!-- item set A -->
+    <div class="ticker-item flex items-center gap-10 pr-10">
+      <span class="flex items-center gap-2 text-ledger"><i data-lucide="trending-up" class="w-4 h-4"></i> AUD 1.2M+ CLIENT AUM GENERATED</span>
+      <span class="text-paperdim/40">/</span>
+      <span class="flex items-center gap-2 text-ledger"><i data-lucide="users" class="w-4 h-4"></i> 120+ FUNDED CLIENTS ONBOARDED</span>
+      <span class="text-paperdim/40">/</span>
+      <span class="flex items-center gap-2 text-brass"><i data-lucide="git-branch" class="w-4 h-4"></i> 16+ DEPARTMENTS COORDINATED, CIMB</span>
+      <span class="text-paperdim/40">/</span>
+      <span class="flex items-center gap-2 text-brass"><i data-lucide="line-chart" class="w-4 h-4"></i> 15+ US-LISTED EQUITIES RESEARCHED</span>
+      <span class="text-paperdim/40">/</span>
+      <span class="flex items-center gap-2 text-ledger"><i data-lucide="megaphone" class="w-4 h-4"></i> 600+ FRONTLINE SALES ENABLED NATIONWIDE</span>
+      <span class="text-paperdim/40">/</span>
+      <span class="flex items-center gap-2 text-brass"><i data-lucide="award" class="w-4 h-4"></i> 8+ CASE COMPETITION PODIUM FINISHES</span>
+      <span class="text-paperdim/40">/</span>
+    </div>
+    <!-- item set B (duplicate for seamless loop) -->
+    <div class="ticker-item flex items-center gap-10 pr-10" aria-hidden="true">
+      <span class="flex items-center gap-2 text-ledger"><i data-lucide="trending-up" class="w-4 h-4"></i> AUD 1.2M+ CLIENT AUM GENERATED</span>
+      <span class="text-paperdim/40">/</span>
+      <span class="flex items-center gap-2 text-ledger"><i data-lucide="users" class="w-4 h-4"></i> 120+ FUNDED CLIENTS ONBOARDED</span>
+      <span class="text-paperdim/40">/</span>
+      <span class="flex items-center gap-2 text-brass"><i data-lucide="git-branch" class="w-4 h-4"></i> 16+ DEPARTMENTS COORDINATED, CIMB</span>
+      <span class="text-paperdim/40">/</span>
+      <span class="flex items-center gap-2 text-brass"><i data-lucide="line-chart" class="w-4 h-4"></i> 15+ US-LISTED EQUITIES RESEARCHED</span>
+      <span class="text-paperdim/40">/</span>
+      <span class="flex items-center gap-2 text-ledger"><i data-lucide="megaphone" class="w-4 h-4"></i> 600+ FRONTLINE SALES ENABLED NATIONWIDE</span>
+      <span class="text-paperdim/40">/</span>
+      <span class="flex items-center gap-2 text-brass"><i data-lucide="award" class="w-4 h-4"></i> 8+ CASE COMPETITION PODIUM FINISHES</span>
+      <span class="text-paperdim/40">/</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE TIMELINE ================= -->
+<section id="experience" class="px-6 md:px-10 py-24">
+  <div class="max-w-6xl mx-auto">
+    <div class="flex items-end justify-between flex-wrap gap-4 mb-16 reveal">
+      <div>
+        <p class="font-mono text-[13px] uppercase tracking-[0.25em] text-brass mb-3">Career Progression</p>
+        <h2 class="font-display text-3xl md:text-4xl">Experience, in sequence</h2>
+      </div>
+      <p class="text-paperdim max-w-sm text-sm leading-relaxed">Three roles across research, product, and client acquisition — read chronologically, they trace a deliberate move from analysis toward execution.</p>
+    </div>
+
+    <div class="relative">
+      <div class="timeline-line absolute left-[7px] md:left-1/2 md:-translate-x-1/2 top-0 bottom-0 w-px"></div>
+
+      <!-- Entry 1: DTL -->
+      <div class="timeline-entry reveal relative mb-16 md:mb-24 md:grid md:grid-cols-2 md:gap-10 items-start">
+        <div class="hidden md:block"></div>
+        <div class="pl-8 md:pl-10 relative">
+          <span class="timeline-dot absolute left-[-33px] md:left-[-41px] top-1.5 w-3.5 h-3.5 rounded-full bg-ink2 border-2 border-brass/50"></span>
+          <p class="font-mono text-xs uppercase tracking-wider text-slate mb-2">Nov 2024 — Jan 2025</p>
+          <h3 class="font-display text-xl md:text-2xl mb-1">Hedge Fund Research Analyst</h3>
+          <p class="text-brass text-sm mb-4">Dynamic Technology Lab (DTL), Singapore</p>
+          <ul class="space-y-2 text-paperdim text-sm leading-relaxed">
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 mt-0.5 text-ledger shrink-0"></i>Ran structured equity research across 15+ US-listed firms, synthesising Bloomberg data, SEC filings, and broker research into investment insights.</li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 mt-0.5 text-ledger shrink-0"></i>Modelled M&amp;A scenarios — valuation sensitivities, deal probabilities, and catalysts — under time pressure.</li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 mt-0.5 text-ledger shrink-0"></i>Assessed downside risk and execution constraints to support portfolio-level decisions.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Entry 2: CIMB -->
+      <div class="timeline-entry reveal relative mb-16 md:mb-24 md:grid md:grid-cols-2 md:gap-10 items-start">
+        <div class="pl-8 md:pl-0 md:pr-10 relative md:text-right md:order-1 order-2 md:col-start-1">
+          <span class="timeline-dot absolute left-[-33px] md:left-auto md:right-[-41px] top-1.5 w-3.5 h-3.5 rounded-full bg-ink2 border-2 border-brass/50"></span>
+          <p class="font-mono text-xs uppercase tracking-wider text-slate mb-2">Nov 2025 — Jan 2026</p>
+          <h3 class="font-display text-xl md:text-2xl mb-1">Consumer Banking Personal Financing Product Intern</h3>
+          <p class="text-brass text-sm mb-4">CIMB Malaysia</p>
+          <ul class="space-y-2 text-paperdim text-sm leading-relaxed md:items-end md:flex md:flex-col">
+            <li class="flex gap-2 md:flex-row-reverse"><i data-lucide="check" class="w-4 h-4 mt-0.5 text-ledger shrink-0"></i><span>Product owner for regulated Personal Financing changes, drafting proposal papers reviewed across legal, compliance, risk, and technology.</span></li>
+            <li class="flex gap-2 md:flex-row-reverse"><i data-lucide="check" class="w-4 h-4 mt-0.5 text-ledger shrink-0"></i><span>Led cross-functional coordination across 16+ departments through internal governance and approval.</span></li>
+            <li class="flex gap-2 md:flex-row-reverse"><i data-lucide="check" class="w-4 h-4 mt-0.5 text-ledger shrink-0"></i><span>Delivered two approved product changes: PF tenure extension and authorised third-party disbursement.</span></li>
+          </ul>
+        </div>
+        <div class="hidden md:block md:order-2 md:col-start-2"></div>
+      </div>
+
+      <!-- Entry 3: Moomoo -->
+      <div class="timeline-entry reveal relative md:grid md:grid-cols-2 md:gap-10 items-start">
+        <div class="hidden md:block"></div>
+        <div class="pl-8 md:pl-10 relative">
+          <span class="timeline-dot absolute left-[-33px] md:left-[-41px] top-1.5 w-3.5 h-3.5 rounded-full bg-ink2 border-2 border-brass/50"></span>
+          <p class="font-mono text-xs uppercase tracking-wider text-slate mb-2">Feb 2026 — Jun 2026</p>
+          <h3 class="font-display text-xl md:text-2xl mb-1">Business Development Representative</h3>
+          <p class="text-brass text-sm mb-4">Moomoo Australia</p>
+          <ul class="space-y-2 text-paperdim text-sm leading-relaxed">
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 mt-0.5 text-ledger shrink-0"></i>Owned end-to-end retail brokerage acquisition — onboarding 120+ funded clients and AUD 1.2M+ in AUM across offline, referral, and university channels.</li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 mt-0.5 text-ledger shrink-0"></i>Ran the full conversion cycle: lead generation, KYC onboarding, funding activation, platform education, follow-up.</li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 mt-0.5 text-ledger shrink-0"></i>Advised beginner-to-intermediate investors on trading, brokerage fees, and platform tools.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="max-w-6xl mx-auto px-6 md:px-10"><div class="rule"></div></div>
+
+<!-- ================= LEADERSHIP ================= -->
+<section id="leadership" class="px-6 md:px-10 py-24">
+  <div class="max-w-6xl mx-auto">
+    <div class="mb-14 reveal">
+      <p class="font-mono text-[13px] uppercase tracking-[0.25em] text-brass mb-3">Beyond the Job Title</p>
+      <h2 class="font-display text-3xl md:text-4xl max-w-xl">Building finance literacy on campus</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="reveal lift border border-white/10 rounded-sm p-7 bg-ink2">
+        <i data-lucide="presentation" class="w-5 h-5 text-brass mb-4"></i>
+        <p class="font-mono text-xs uppercase tracking-wider text-slate mb-2">Investment &amp; Trading Club</p>
+        <h3 class="font-display text-lg mb-3">Academic Program Lead</h3>
+        <p class="text-paperdim text-sm leading-relaxed">Designed and led Excel-based valuation workshops — DCF, comparables, scenario analysis — and built the curriculum framework behind them.</p>
+      </div>
+      <div class="reveal lift border border-white/10 rounded-sm p-7 bg-ink2">
+        <i data-lucide="graduation-cap" class="w-5 h-5 text-brass mb-4"></i>
+        <p class="font-mono text-xs uppercase tracking-wider text-slate mb-2">Monash Investment Group</p>
+        <h3 class="font-display text-lg mb-3">Senior Analyst &amp; Student Tutor</h3>
+        <p class="text-paperdim text-sm leading-relaxed">Delivered fundamental valuation workshops and ran wealth management sessions that translated investment strategy for non-finance students.</p>
+      </div>
+      <div class="reveal lift border border-white/10 rounded-sm p-7 bg-ink2">
+        <i data-lucide="link-2" class="w-5 h-5 text-brass mb-4"></i>
+        <p class="font-mono text-xs uppercase tracking-wider text-slate mb-2">Monash Blockchain Club</p>
+        <h3 class="font-display text-lg mb-3">Vice President, Operations</h3>
+        <p class="text-paperdim text-sm leading-relaxed">Set the research agenda under faculty supervision and ran a flagship event connecting 100+ students with 10+ fintech firms.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="max-w-6xl mx-auto px-6 md:px-10"><div class="rule"></div></div>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills" class="px-6 md:px-10 py-24">
+  <div class="max-w-6xl mx-auto">
+    <div class="mb-14 reveal">
+      <p class="font-mono text-[13px] uppercase tracking-[0.25em] text-brass mb-3">Working Toolkit</p>
+      <h2 class="font-display text-3xl md:text-4xl max-w-xl">What I bring to the desk</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-x-16 gap-y-10">
+      <div class="reveal">
+        <h3 class="font-mono text-xs uppercase tracking-wider text-slate mb-4 flex items-center gap-2"><i data-lucide="briefcase" class="w-4 h-4 text-brass"></i>Commercial Strategy</h3>
+        <div class="flex flex-wrap gap-2.5">
+          <span class="pill text-sm px-3.5 py-1.5 rounded-full">Market Entry Assessment</span>
+          <span class="pill text-sm px-3.5 py-1.5 rounded-full">Product Strategy Evaluation</span>
+          <span class="pill text-sm px-3.5 py-1.5 rounded-full">Regulatory-Aligned Implementation</span>
+          <span class="pill text-sm px-3.5 py-1.5 rounded-full">Client Acquisition</span>
+          <span class="pill text-sm px-3.5 py-1.5 rounded-full">Key Account Management</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <h3 class="font-mono text-xs uppercase tracking-wider text-slate mb-4 flex items-center gap-2"><i data-lucide="settings-2" class="w-4 h-4 text-brass"></i>Execution &amp; Operations</h3>
+        <div class="flex flex-wrap gap-2.5">
+          <span class="pill text-sm px-3.5 py-1.5 rounded-full">Process Optimisation</span>
+          <span class="pill text-sm px-3.5 py-1.5 rounded-full">Cross-Functional Coordination</span>
+          <span class="pill text-sm px-3.5 py-1.5 rounded-full">Stakeholder Management</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <h3 class="font-mono text-xs uppercase tracking-wider text-slate mb-4 flex items-center gap-2"><i data-lucide="bar-chart-3" class="w-4 h-4 text-brass"></i>Data &amp; Tools</h3>
+        <div class="flex flex-wrap gap-2.5">
+          <span class="pill text-sm px-3.5 py-1.5 rounded-full">Excel (Advanced)</span>
+          <span class="pill text-sm px-3.5 py-1.5 rounded-full">PowerPoint (Executive)</span>
+          <span class="pill text-sm px-3.5 py-1.5 rounded-full">Bloomberg Terminal</span>
+          <span class="pill text-sm px-3.5 py-1.5 rounded-full">Python (Basic)</span>
+          <span class="pill text-sm px-3.5 py-1.5 rounded-full">AI / LLM Tools</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <h3 class="font-mono text-xs uppercase tracking-wider text-slate mb-4 flex items-center gap-2"><i data-lucide="languages" class="w-4 h-4 text-brass"></i>Languages</h3>
+        <div class="flex flex-wrap gap-2.5">
+          <span class="pill text-sm px-3.5 py-1.5 rounded-full">Malay — Fluent</span>
+          <span class="pill text-sm px-3.5 py-1.5 rounded-full">English — Proficient</span>
+          <span class="pill text-sm px-3.5 py-1.5 rounded-full">Chinese — Native</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="max-w-6xl mx-auto px-6 md:px-10"><div class="rule"></div></div>
+
+<!-- ================= ACHIEVEMENTS ================= -->
+<section id="achievements" class="px-6 md:px-10 py-24">
+  <div class="max-w-6xl mx-auto">
+    <div class="mb-14 reveal">
+      <p class="font-mono text-[13px] uppercase tracking-[0.25em] text-brass mb-3">Track Record</p>
+      <h2 class="font-display text-3xl md:text-4xl max-w-xl">Competitions &amp; distinctions</h2>
+      <p class="text-paperdim text-sm mt-4 max-w-md">Cumulative GPA 3.5/4.0, WAM 74% — alongside a run of national and international case competition results.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="reveal lift border border-white/10 rounded-sm p-6 bg-ink2">
+        <p class="font-mono text-[11px] uppercase tracking-wider text-brass mb-3">International</p>
+        <h3 class="font-display text-base leading-snug mb-2">CMT Global Summer Investment Challenge 2023</h3>
+        <p class="text-ledger text-sm font-mono">1st Runner-Up (Global)</p>
+      </div>
+      <div class="reveal lift border border-white/10 rounded-sm p-6 bg-ink2">
+        <p class="font-mono text-[11px] uppercase tracking-wider text-brass mb-3">International — Australia</p>
+        <h3 class="font-display text-base leading-snug mb-2">Global Consulting Group Case Competition 2025</h3>
+        <p class="text-ledger text-sm font-mono">2nd Runner-Up</p>
+      </div>
+      <div class="reveal lift border border-white/10 rounded-sm p-6 bg-ink2">
+        <p class="font-mono text-[11px] uppercase tracking-wider text-brass mb-3">International — Malaysia</p>
+        <h3 class="font-display text-base leading-snug mb-2">HSBC Business Case Competition 2025</h3>
+        <p class="text-ledger text-sm font-mono">3rd Runner-Up</p>
+      </div>
+      <div class="reveal lift border border-white/10 rounded-sm p-6 bg-ink2">
+        <p class="font-mono text-[11px] uppercase tracking-wider text-brass mb-3">International — Australia</p>
+        <h3 class="font-display text-base leading-snug mb-2">BCG × 180 Degree Consulting Case Competition</h3>
+        <p class="text-ledger text-sm font-mono">Top 8 Finalist</p>
+      </div>
+      <div class="reveal lift border border-white/10 rounded-sm p-6 bg-ink2">
+        <p class="font-mono text-[11px] uppercase tracking-wider text-brass mb-3">International — Malaysia</p>
+        <h3 class="font-display text-base leading-snug mb-2">P&amp;G PEAKathon Case Competition 2025</h3>
+        <p class="text-ledger text-sm font-mono">National Finalist</p>
+      </div>
+      <div class="reveal lift border border-white/10 rounded-sm p-6 bg-ink2">
+        <p class="font-mono text-[11px] uppercase tracking-wider text-brass mb-3">Malaysia</p>
+        <h3 class="font-display text-base leading-snug mb-2">PwC Monash Consulting Society Case Competition</h3>
+        <p class="text-ledger text-sm font-mono">Champion</p>
+      </div>
+      <div class="reveal lift border border-white/10 rounded-sm p-6 bg-ink2">
+        <p class="font-mono text-[11px] uppercase tracking-wider text-brass mb-3">Malaysia</p>
+        <h3 class="font-display text-base leading-snug mb-2">EY Young Technology Professional Challenge 2025</h3>
+        <p class="text-ledger text-sm font-mono">Best Technology Award</p>
+      </div>
+      <div class="reveal lift border border-white/10 rounded-sm p-6 bg-ink2">
+        <p class="font-mono text-[11px] uppercase tracking-wider text-brass mb-3">Malaysia</p>
+        <h3 class="font-display text-base leading-snug mb-2">PYDC Youth Entrepreneurship Challenge 2023</h3>
+        <p class="text-ledger text-sm font-mono">Top 10 Finalist</p>
+      </div>
+      <div class="reveal lift border border-white/10 rounded-sm p-6 bg-ink2">
+        <p class="font-mono text-[11px] uppercase tracking-wider text-brass mb-3">Malaysia</p>
+        <h3 class="font-display text-base leading-snug mb-2">Bursa Inter-Varsity Stocks Challenge 2022</h3>
+        <p class="text-ledger text-sm font-mono">National Finalist</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="px-6 md:px-10 py-24 bg-ink2 border-t border-white/5">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-14">
+    <div class="reveal">
+      <p class="font-mono text-[13px] uppercase tracking-[0.25em] text-brass mb-3">Get in touch</p>
+      <h2 class="font-display text-3xl md:text-4xl mb-6 max-w-md">Open to graduate and analyst opportunities in finance, banking, and strategy</h2>
+      <p class="text-paperdim text-sm leading-relaxed mb-9 max-w-md">Based in Malaysia, with working experience across Malaysia, Australia, and Singapore. Happy to relocate or work across time zones.</p>
+
+      <div class="space-y-4">
+        <a href="mailto:workjayven@gmail.com" class="flex items-center gap-4 group">
+          <span class="w-10 h-10 rounded-full border border-brass/40 flex items-center justify-center shrink-0 group-hover:bg-brass/10 transition-colors"><i data-lucide="mail" class="w-4 h-4 text-brass"></i></span>
+          <span class="font-mono text-sm text-paper group-hover:text-brass transition-colors">workjayven@gmail.com</span>
+        </a>
+        <a href="tel:+60125282709" class="flex items-center gap-4 group">
+          <span class="w-10 h-10 rounded-full border border-brass/40 flex items-center justify-center shrink-0 group-hover:bg-brass/10 transition-colors"><i data-lucide="phone" class="w-4 h-4 text-brass"></i></span>
+          <span class="font-mono text-sm text-paper group-hover:text-brass transition-colors">+6012-5282709</span>
+        </a>
+        <a href="https://www.linkedin.com/in/jayven07/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 group">
+          <span class="w-10 h-10 rounded-full border border-brass/40 flex items-center justify-center shrink-0 group-hover:bg-brass/10 transition-colors"><i data-lucide="linkedin" class="w-4 h-4 text-brass"></i></span>
+          <span class="font-mono text-sm text-paper group-hover:text-brass transition-colors">linkedin.com/in/jayven07</span>
+        </a>
+      </div>
+    </div>
+
+    <form id="contactForm" class="reveal space-y-5" novalidate>
+      <div>
+        <label for="name" class="block font-mono text-[11px] uppercase tracking-wider text-slate mb-2">Name</label>
+        <input id="name" name="name" type="text" required class="w-full bg-transparent border-b border-white/15 focus:border-brass py-2.5 text-paper placeholder:text-paperdim/40 transition-colors" placeholder="Your full name">
+      </div>
+      <div>
+        <label for="email" class="block font-mono text-[11px] uppercase tracking-wider text-slate mb-2">Email</label>
+        <input id="email" name="email" type="email" required class="w-full bg-transparent border-b border-white/15 focus:border-brass py-2.5 text-paper placeholder:text-paperdim/40 transition-colors" placeholder="you@company.com">
+      </div>
+      <div>
+        <label for="message" class="block font-mono text-[11px] uppercase tracking-wider text-slate mb-2">Message</label>
+        <textarea id="message" name="message" rows="4" required class="w-full bg-transparent border-b border-white/15 focus:border-brass py-2.5 text-paper placeholder:text-paperdim/40 transition-colors resize-none" placeholder="Tell me about the role or opportunity"></textarea>
+      </div>
+      <button type="submit" class="inline-flex items-center gap-2 bg-brass text-ink font-mono text-[13px] uppercase tracking-wider px-6 py-3 rounded-sm hover:bg-[#d6ab52] transition-colors">
+        <i data-lucide="send" class="w-4 h-4"></i> Send Message
+      </button>
+      <p id="formNote" class="text-paperdim text-xs" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="px-6 md:px-10 py-8 border-t border-white/5">
+  <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-slate">
+    <p>© 2026 Koay Wen Zheng (Jayven). Bachelor of Business &amp; Commerce, Monash University.</p>
+    <p class="flex items-center gap-2"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i>Malaysia</p>
+  </div>
+</footer>
+
+<script>
+  lucide.createIcons();
+
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => {
+    const isHidden = mobileMenu.classList.toggle('hidden');
+    menuBtn.setAttribute('aria-expanded', String(!isHidden));
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.add('hidden');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal, .timeline-entry');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Contact form -> mailto
+  const form = document.getElementById('contactForm');
+  const formNote = document.getElementById('formNote');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+    if (!name || !email || !message) {
+      formNote.textContent = 'Please fill in every field before sending.';
+      formNote.classList.add('text-alertred');
+      return;
+    }
+    const subject = encodeURIComponent(`Opportunity — from ${name}`);
+    const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
+    window.location.href = `mailto:workjayven@gmail.com?subject=${subject}&body=${body}`;
+    formNote.classList.remove('text-alertred');
+    formNote.textContent = 'Opening your email client...';
+  });
+</script>
+
+</body>
+</html>
